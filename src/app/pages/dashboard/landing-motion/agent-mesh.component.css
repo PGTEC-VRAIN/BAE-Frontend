@@ -9,18 +9,9 @@
   flex-direction: column;
   width: 100%;
   aspect-ratio: 480 / 540;
-  border-radius: 22px;
-  border: 1px solid rgba(125, 211, 252, 0.22);
-  background:
-    radial-gradient(120% 80% at 50% 40%, rgba(124, 58, 237, 0.18), transparent 60%),
-    radial-gradient(80% 60% at 80% 100%, rgba(34, 211, 238, 0.12), transparent 60%),
-    rgba(8, 12, 28, 0.72);
-  box-shadow:
-    0 0 0 1px rgba(167, 139, 250, 0.08) inset,
-    0 30px 60px rgba(0, 0, 0, 0.45),
-    0 0 48px rgba(34, 211, 238, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid #d8d3ee;
+  background: #ffffff;
   overflow: hidden;
 }
 
@@ -29,18 +20,17 @@
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+  border-bottom: 1px solid #d8d3ee;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 12px;
-  color: #94a3c8;
+  color: #5f5880;
 }
 
 .am-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 10px #34d399;
+  background: #047857;
 }
 
 .am-title {
@@ -54,8 +44,8 @@
 .am-live {
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid rgba(52, 211, 153, 0.45);
-  color: #6ee7b7;
+  border: 1px solid #047857;
+  color: #047857;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -75,10 +65,10 @@
   margin: 0;
   padding: 12px 16px 14px;
   list-style: none;
-  border-top: 1px solid rgba(125, 211, 252, 0.14);
+  border-top: 1px solid #d8d3ee;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 12px;
-  color: #cbd5f0;
+  color: #1f1147;
 }
 
 .am-legend li {

@@ -33,20 +33,20 @@ interface Dust {
 }
 
 const COLORS: Record<Protocol, string> = {
-  A2A: '#22d3ee',
-  ANP: '#a78bfa',
-  MCP: '#34d399',
-  VC: '#fbbf24'
+  A2A: '#047857',
+  ANP: '#185fa5',
+  MCP: '#b45309',
+  VC: '#6d28d9'
 };
 
 const HUBS: Hub[] = [
-  { label: 'orchestrator', x: 0.5, y: 0.46, color: '#a78bfa', r: 13, phase: 0 },
-  { label: 'ANP registry', x: 0.2, y: 0.17, color: '#a78bfa', r: 9, phase: 1.1 },
-  { label: 'verifier · VC', x: 0.8, y: 0.16, color: '#fbbf24', r: 9, phase: 2.3 },
-  { label: 'weather agent', x: 0.16, y: 0.6, color: '#22d3ee', r: 10, phase: 3.1 },
-  { label: 'translator', x: 0.84, y: 0.57, color: '#22d3ee', r: 10, phase: 4.2 },
-  { label: 'MCP · NGSI-LD', x: 0.3, y: 0.87, color: '#34d399', r: 9, phase: 5.0 },
-  { label: 'LLM agent', x: 0.7, y: 0.86, color: '#22d3ee', r: 10, phase: 5.7 }
+  { label: 'orchestrator', x: 0.5, y: 0.46, color: '#1f1147', r: 13, phase: 0 },
+  { label: 'ANP registry', x: 0.2, y: 0.17, color: '#185fa5', r: 9, phase: 1.1 },
+  { label: 'verifier · VC', x: 0.8, y: 0.16, color: '#6d28d9', r: 9, phase: 2.3 },
+  { label: 'weather agent', x: 0.16, y: 0.6, color: '#047857', r: 10, phase: 3.1 },
+  { label: 'translator', x: 0.84, y: 0.57, color: '#047857', r: 10, phase: 4.2 },
+  { label: 'MCP · NGSI-LD', x: 0.3, y: 0.87, color: '#b45309', r: 9, phase: 5.0 },
+  { label: 'LLM agent', x: 0.7, y: 0.86, color: '#047857', r: 10, phase: 5.7 }
 ];
 
 const LINKS: Link[] = [
@@ -228,7 +228,7 @@ export class AgentMeshComponent implements AfterViewInit, OnDestroy {
         const b = this.dust[j];
         const dist = Math.hypot((a.x - b.x) * w, (a.y - b.y) * h);
         if (dist < maxDist) {
-          ctx.strokeStyle = `rgba(125, 211, 252, ${0.14 * (1 - dist / maxDist)})`;
+          ctx.strokeStyle = `rgba(91, 43, 181, ${0.2 * (1 - dist / maxDist)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x * w, a.y * h);
@@ -237,7 +237,7 @@ export class AgentMeshComponent implements AfterViewInit, OnDestroy {
         }
       }
     }
-    ctx.fillStyle = 'rgba(148, 163, 200, 0.55)';
+    ctx.fillStyle = 'rgba(91, 43, 181, 0.35)';
     for (const d of this.dust) {
       ctx.beginPath();
       ctx.arc(d.x * w, d.y * h, 1.4, 0, Math.PI * 2);
@@ -295,7 +295,7 @@ export class AgentMeshComponent implements AfterViewInit, OnDestroy {
       ctx.fill();
 
       this.hexagon(ctx, x, y, hub.r);
-      ctx.fillStyle = '#0b1124';
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.strokeStyle = hub.color;
       ctx.lineWidth = 2;
@@ -310,13 +310,13 @@ export class AgentMeshComponent implements AfterViewInit, OnDestroy {
       const below = y < h * 0.3 ? 1 : (y > h * 0.75 ? -1 : 1);
       const ly = y + below * (hub.r + 16);
       const lx = Math.min(Math.max(x, tw / 2 + 10), w - tw / 2 - 10);
-      ctx.fillStyle = 'rgba(8, 12, 28, 0.82)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
       this.roundRect(ctx, lx - tw / 2 - 7, ly - 10, tw + 14, 20, 6);
       ctx.fill();
       ctx.strokeStyle = this.alpha(hub.color, 0.45);
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.fillStyle = '#e2e8f8';
+      ctx.fillStyle = '#1f1147';
       ctx.fillText(text, lx - tw / 2, ly + 0.5);
     });
   }

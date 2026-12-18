@@ -2,7 +2,7 @@ import { NavLink, ThemeConfig } from './theme.interfaces';
 
 /*
  * MAS theme: marketplace of AI agents for the multi-agent system (MAS) of the data space.
- * Dark-only, network-of-agents look. Activate it with BAE_LP_THEME=MAS in the logic proxy
+ * Light and warm, matching the MAS portal and viewer. Activate it with BAE_LP_THEME=MAS in the logic proxy
  * (or "theme": "MAS" in assets/config.json when the /config endpoint is not available).
  */
 const masHeaderLinks: NavLink[] = [
@@ -52,14 +52,14 @@ export const MAS_THEME_CONFIG: ThemeConfig = {
     motion: 'agent-mesh',
   },
   hideCompliance: true,
-  forceDarkMode: true,
+  forceDarkMode: false,
   agentCards: true,
   features: {
     colorSchemeSelector: false,
-    darkMode: true,
+    darkMode: false,
   },
   metaTags: [
-    { name: 'theme-color', content: '#060914' },
-    { name: 'color-scheme', content: 'dark' }
+    { name: 'theme-color', content: '#c3c6ff' },
+    { name: 'color-scheme', content: 'light' }
   ]
 };
